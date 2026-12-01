@@ -3,7 +3,7 @@ import { defineStore } from "pinia";
 
 export const useJeuxStore = defineStore('jeux', ()=>{
     const jeux = ref([])
-    const isLoading = ref([])
+    const isLoading = ref(false)
     const errorMessage = ref('')
 
     const loadJeux = async()=>{
@@ -27,12 +27,12 @@ export const useJeuxStore = defineStore('jeux', ()=>{
         finally{
             isLoading.value = false
         }
+    }
 
-        return {
+     return {
             jeux,
             isLoading,
             errorMessage,
             loadJeux,
         }
-    }
 })
