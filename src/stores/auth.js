@@ -73,6 +73,47 @@ export const useAuthStore = defineStore('auth', ()=>{
         localStorage.removeItem('user')
     }
 
+    const inscription = async (formulaire)=>{
+        isLoading.value = true
+        errorMessage.value = ''
+        errors.value = {}
+
+        try{
+            const res = await fetch(
+                `${import.meta.env.VITE_API_URL}/auth/inscription`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formulaire)
+                }
+            )
+
+            const data = await res.json()
+
+            if(!res.ok){
+                errors.value = data.errors 
+                throw new Error(data.message || 'Inscription impossible')
+            }
+
+            token.value = data.token
+            user.value = data.user
+
+            localStorage.setItem('token', token.value)
+            localStorage.setItem('user', JSON.stringify(user.value))
+
+            return true
+        }
+        catch(err){
+            errorMessage.value = err.message
+            return false
+        } 
+        finally{
+            isLoading.value = false
+        }
+    }
+
     return {
         token,
         deconnexion,
@@ -80,7 +121,8 @@ export const useAuthStore = defineStore('auth', ()=>{
         isLoading,
         errorMessage,
         errors,
-        connexion
+        connexion,
+        inscription
     }
 
   
