@@ -4,6 +4,7 @@ import ConnexionView from "@/views/ConnexionView.vue";
 import InscriptionView from "@/views/InscriptionView.vue";
 import EmpruntsView from "@/views/EmpruntsView.vue";
 import ProfilView from "@/views/ProfilView.vue";
+import JeuDetailView from '../views/JeuDetailView.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -32,7 +33,13 @@ const router = createRouter({
       path: '/profil',
       name: 'profil',
       component: ProfilView
+    },
+    {
+      path: '/jeux/:id',
+      name: 'jeu-detail',
+      component: JeuDetailView
     }
+
   ]
 })
 

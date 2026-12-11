@@ -1,6 +1,8 @@
 <template>
     <li class="jeu">
-        <h2>{{ jeu.titre }}</h2>
+        <h2>
+            <RouterLink :to="{name: 'jeu-detail', params: {id: jeu._id}}">{{ jeu.titre }}</RouterLink>
+        </h2>
 
         <img :src="jeu.image" :alt="jeu.titre"/>
 
@@ -29,6 +31,8 @@
 </template>
 
 <script setup>
+import {RouterLink} from 'vue-router'
+
 defineProps({
     jeu: {
         type: Object,
