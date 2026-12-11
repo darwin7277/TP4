@@ -4,6 +4,7 @@ import { defineStore } from "pinia";
 export const useJeuxStore = defineStore('jeux', ()=>{
     const jeux = ref([])
     const jeuDetail = ref(null)
+    const jeuIntrouvable = ref(false)
     const isLoading = ref(false)
     const errorMessage = ref('')
 
@@ -34,6 +35,7 @@ export const useJeuxStore = defineStore('jeux', ()=>{
         isLoading.value = true
         errorMessage.value = ''
         jeuDetail.value = null
+        jeuIntrouvable.value = false
 
         try{
             const res = await fetch(
@@ -42,6 +44,11 @@ export const useJeuxStore = defineStore('jeux', ()=>{
             )
 
             const data = await res.json()
+
+            if(res.status === 404){
+                jeuIntrouvable.value = true
+                return
+            }
 
             if(!res.ok){
                 throw new Error(data.message || `HTTP ${res.status}`)
@@ -60,6 +67,7 @@ export const useJeuxStore = defineStore('jeux', ()=>{
      return {
             jeux,
             jeuDetail,
+            jeuIntrouvable,
             isLoading,
             errorMessage,
             loadJeux,

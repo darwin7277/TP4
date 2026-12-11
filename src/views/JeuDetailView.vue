@@ -3,6 +3,7 @@
         <h1>Détails du jeu</h1>
         
         <p v-if="jeuxStore.isLoading"> Chargement du jeu...</p>
+        <NotFoundView v-else-if="jeuxStore.jeuIntrouvable"/>
 
         <p v-else-if="jeuxStore.errorMessage">{{ jeuxStore.errorMessage }}</p>
 
@@ -50,6 +51,7 @@
 import {useRoute} from 'vue-router'
 import { useJeuxStore } from '../stores/jeux.js';
 import { watch } from 'vue';
+import NotFoundView from './NotFoundView.vue';
 
 const route = useRoute()
 

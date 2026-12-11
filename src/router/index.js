@@ -5,6 +5,7 @@ import InscriptionView from "@/views/InscriptionView.vue";
 import EmpruntsView from "@/views/EmpruntsView.vue";
 import ProfilView from "@/views/ProfilView.vue";
 import JeuDetailView from '../views/JeuDetailView.vue';
+import NotFoundView from '../views/NotFoundView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -38,6 +39,11 @@ const router = createRouter({
       path: '/jeux/:id',
       name: 'jeu-detail',
       component: JeuDetailView
+    },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      component: NotFoundView
     }
 
   ]
