@@ -6,6 +6,8 @@ import EmpruntsView from "@/views/EmpruntsView.vue";
 import ProfilView from "@/views/ProfilView.vue";
 import JeuDetailView from '../views/JeuDetailView.vue';
 import NotFoundView from '../views/NotFoundView.vue'
+import { useAuthStore } from '../stores/auth.js';
+
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -28,12 +30,14 @@ const router = createRouter({
     {
       path: '/emprunts',
       name: 'emprunts',
-      component: EmpruntsView
+      component: EmpruntsView,
+      meta: {requiresAuth: true}
     },
     {
       path: '/profil',
       name: 'profil',
-      component: ProfilView
+      component: ProfilView,
+      meta: {requiresAuth: true}
     },
     {
       path: '/jeux/:id',
@@ -48,6 +52,25 @@ const router = createRouter({
 
   ]
 })
+
+
+router.beforeEach((to) => {
+    const authStore = useAuthStore()
+    const sessionValide = authStore.verifierSession()
+
+    if (authStore.token && !sessionValide) {
+        authStore.deconnexion()
+    }
+
+    if (to.meta.requiresAuth && !sessionValide) {
+        return {
+            name: 'connexion',
+            query: { redirect: to.fullPath },
+        }
+    }
+
+})
+
 
 
 export default router

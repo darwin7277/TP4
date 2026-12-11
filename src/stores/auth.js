@@ -21,6 +21,30 @@ export const useAuthStore = defineStore('auth', ()=>{
         }
     }
 
+    const tokenDecode = computed(() => {
+        if (!token.value) {
+            return null
+        }
+
+        try {
+            return jwtDecode(token.value)
+        } catch {
+            return null
+        }
+    })
+
+    const verifierSession = () => {
+        const expiration = tokenDecode.value?.exp
+
+        if (typeof expiration !== 'number') {
+            return false
+        }
+
+        return Date.now() < expiration * 1000
+    }
+
+    const isAuthenticated = computed(() => verifierSession())
+
     const connexion = async (email, password)=>{
         isLoading.value = true
         errorMessage.value = ''
@@ -122,7 +146,9 @@ export const useAuthStore = defineStore('auth', ()=>{
         errorMessage,
         errors,
         connexion,
-        inscription
+        inscription,
+        verifierSession,
+        isAuthenticated,
     }
 
   
