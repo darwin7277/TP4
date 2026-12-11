@@ -1,12 +1,25 @@
-import {ref} from 'vue'
+import { ref, computed } from 'vue'
+import { jwtDecode } from 'jwt-decode'
 import { defineStore } from 'pinia'
 
 export const useAuthStore = defineStore('auth', ()=>{
-    const token = ref(null)
+    const token = ref(localStorage.getItem('token'))
     const user = ref(null)
     const isLoading = ref(false)
     const errorMessage = ref('')
     const errors = ref({})
+    const utilisateurSauvegarde = localStorage.getItem('user')
+
+    if(utilisateurSauvegarde){
+        try{
+            user.value = JSON.parse(utilisateurSauvegarde)
+        }
+        catch{
+            localStorage.removeItem('user')
+            localStorage.removeItem('token')
+            token.value = null
+        }
+    }
 
     const connexion = async (email, password)=>{
         isLoading.value = true
@@ -31,13 +44,14 @@ export const useAuthStore = defineStore('auth', ()=>{
         const data = await res.json()
 
         if(!res.ok){
-            errors.vlue = data.errors || {}
+            errors.value = data.errors || {}
             throw new Error(data.message || 'Connexion impossible')
         }
 
         token.value = data.token 
         user.value = data.user
-
+        localStorage.setItem('token', token.value)
+        localStorage.setItem('user', JSON.stringify(user.value))
         return true
     }
     catch(err){
@@ -49,8 +63,19 @@ export const useAuthStore = defineStore('auth', ()=>{
     }
     }
 
+    const deconnexion = ()=>{
+        token.value = null
+        user.value = null
+        errorMessage.value = ''
+        errors.value = {}
+
+        localStorage.removeItem('token')
+        localStorage.removeItem('user')
+    }
+
     return {
         token,
+        deconnexion,
         user,
         isLoading,
         errorMessage,
