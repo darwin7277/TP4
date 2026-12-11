@@ -8,15 +8,20 @@
     <p v-else-if="jeuxStore.errorMessage"> {{jeuxStore.errorMessage}} </p>
     
     <ul v-else>
-        <li v-for="jeu in jeuxStore.jeux" :key="jeu._id">
-            {{ jeu.titre }}
-        </li>
+       
+            <JeuCard
+                v-for="jeu in jeuxStore.jeux"
+                :key="jeu._id"
+                :jeu="jeu"
+            />
+
     </ul>
 </template>
 
 <script setup>
 import { onMounted } from 'vue';
 import { useJeuxStore } from '@/stores/jeux';
+import JeuCard from '../components/JeuCard.vue'
 
 const jeuxStore = useJeuxStore()
 
